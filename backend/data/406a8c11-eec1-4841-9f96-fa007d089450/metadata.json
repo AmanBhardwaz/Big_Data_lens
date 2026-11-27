@@ -1,0 +1,170 @@
+{
+  "dataset_id": "406a8c11-eec1-4841-9f96-fa007d089450",
+  "filename": "employees.csv",
+  "original_report": {
+    "total_rows": 1000,
+    "total_columns": 8,
+    "duplicate_rows": 0,
+    "total_missing_values": 322,
+    "column_report": [
+      {
+        "column": "First Name",
+        "data_type": "str",
+        "missing_values": 67,
+        "missing_percentage": 6.7,
+        "unique_values": 200
+      },
+      {
+        "column": "Gender",
+        "data_type": "str",
+        "missing_values": 145,
+        "missing_percentage": 14.5,
+        "unique_values": 2
+      },
+      {
+        "column": "Start Date",
+        "data_type": "str",
+        "missing_values": 0,
+        "missing_percentage": 0.0,
+        "unique_values": 972
+      },
+      {
+        "column": "Last Login Time",
+        "data_type": "str",
+        "missing_values": 0,
+        "missing_percentage": 0.0,
+        "unique_values": 720
+      },
+      {
+        "column": "Salary",
+        "data_type": "int64",
+        "missing_values": 0,
+        "missing_percentage": 0.0,
+        "unique_values": 995
+      },
+      {
+        "column": "Bonus %",
+        "data_type": "float64",
+        "missing_values": 0,
+        "missing_percentage": 0.0,
+        "unique_values": 971
+      },
+      {
+        "column": "Senior Management",
+        "data_type": "object",
+        "missing_values": 67,
+        "missing_percentage": 6.7,
+        "unique_values": 2
+      },
+      {
+        "column": "Team",
+        "data_type": "str",
+        "missing_values": 43,
+        "missing_percentage": 4.3,
+        "unique_values": 10
+      }
+    ],
+    "preview": [
+      {
+        "First Name": "Douglas",
+        "Gender": "Male",
+        "Start Date": "8/6/1993",
+        "Last Login Time": "12:42 PM",
+        "Salary": 97308,
+        "Bonus %": 6.945,
+        "Senior Management": true,
+        "Team": "Marketing"
+      },
+      {
+        "First Name": "Thomas",
+        "Gender": "Male",
+        "Start Date": "3/31/1996",
+        "Last Login Time": "6:53 AM",
+        "Salary": 61933,
+        "Bonus %": 4.17,
+        "Senior Management": true,
+        "Team": null
+      },
+      {
+        "First Name": "Maria",
+        "Gender": "Female",
+        "Start Date": "4/23/1993",
+        "Last Login Time": "11:17 AM",
+        "Salary": 130590,
+        "Bonus %": 11.858,
+        "Senior Management": false,
+        "Team": "Finance"
+      },
+      {
+        "First Name": "Jerry",
+        "Gender": "Male",
+        "Start Date": "3/4/2005",
+        "Last Login Time": "1:00 PM",
+        "Salary": 138705,
+        "Bonus %": 9.34,
+        "Senior Management": true,
+        "Team": "Finance"
+      },
+      {
+        "First Name": "Larry",
+        "Gender": "Male",
+        "Start Date": "1/24/1998",
+        "Last Login Time": "4:47 PM",
+        "Salary": 101004,
+        "Bonus %": 1.389,
+        "Senior Management": true,
+        "Team": "Client Services"
+      },
+      {
+        "First Name": "Dennis",
+        "Gender": "Male",
+        "Start Date": "4/18/1987",
+        "Last Login Time": "1:35 AM",
+        "Salary": 115163,
+        "Bonus %": 10.125,
+        "Senior Management": false,
+        "Team": "Legal"
+      },
+      {
+        "First Name": "Ruby",
+        "Gender": "Female",
+        "Start Date": "8/17/1987",
+        "Last Login Time": "4:20 PM",
+        "Salary": 65476,
+        "Bonus %": 10.012,
+        "Senior Management": true,
+        "Team": "Product"
+      },
+      {
+        "First Name": null,
+        "Gender": "Female",
+        "Start Date": "7/20/2015",
+        "Last Login Time": "10:43 AM",
+        "Salary": 45906,
+        "Bonus %": 11.598,
+        "Senior Management": null,
+        "Team": "Finance"
+      },
+      {
+        "First Name": "Angela",
+        "Gender": "Female",
+        "Start Date": "11/22/2005",
+        "Last Login Time": "6:29 AM",
+        "Salary": 95570,
+        "Bonus %": 18.523,
+        "Senior Management": true,
+        "Team": "Engineering"
+      },
+      {
+        "First Name": "Frances",
+        "Gender": "Female",
+        "Start Date": "8/8/2002",
+        "Last Login Time": "6:51 AM",
+        "Salary": 139852,
+        "Bonus %": 7.524,
+        "Senior Management": true,
+        "Team": "Business Development"
+      }
+    ]
+  }
+}

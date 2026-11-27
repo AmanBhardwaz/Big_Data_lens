@@ -1,3 +1,4 @@
+
 import json
 import os
 from pathlib import Path
@@ -9,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, ValidationError
 
 
 ENV_PATH = Path(__file__).resolve().parents[1] / ".env"
-load_dotenv(dotenv_path=ENV_PATH, override=True)
+load_dotenv(dotenv_path=ENV_PATH)
 
 
 class SQLPlan(BaseModel):
@@ -39,6 +40,7 @@ Rules:
     SUM, AVG, MIN, MAX, COUNT, ROUND, ABS, COALESCE,
     NULLIF, CAST, TRY_CAST, EXTRACT, DATE_TRUNC,
     YEAR, MONTH, DAY, LOWER, UPPER.
+
 16. For numeric calculations on VARCHAR/text columns, use
     TRY_CAST(column AS DOUBLE), never CAST(column AS INT).
     Text columns may contain values such as "invalid" or "N/A".
@@ -73,26 +75,28 @@ Use the user's language for message where possible.
 
 
 def generate_sql(question: str, context: dict) -> SQLPlan:
-    api_key = os.getenv("OLLAMA_API_KEY", "").strip()
-    model = os.getenv("OLLAMA_MODEL", "").strip()
+
+    api_key = os.getenv("GROQ_API_KEY", "").strip()
+    model = os.getenv("MODEL", "").strip()
 
     if not api_key or api_key == "YOUR_API_KEY":
-        raise ValueError("Set your actual OLLAMA_API_KEY in backend/.env.")
+        raise ValueError("Set your actual GROQ_API_KEY in backend/.env.")
 
     if not model:
-        raise ValueError("Set OLLAMA_MODEL in backend/.env.")
+        raise ValueError("Set MODEL in backend/.env.")
 
-    print(f"Sending SQL request to Ollama Cloud: {model}", flush=True)
+    print(f"Sending SQL request to Groq: {model}", flush=True)
 
     response = requests.post(
-        "https://ollama.com/api/chat",
+        "https://api.groq.com/openai/v1/chat/completions",
+
         headers={
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json"
         },
+
         json={
             "model": model,
-            "stream": False,
             "messages": [
                 {
                     "role": "system",
@@ -108,44 +112,42 @@ def generate_sql(question: str, context: dict) -> SQLPlan:
                         ensure_ascii=False
                     )
                 }
-            ]
+            ],
+            "response_format": {
+                "type": "json_object"
+            },
+            "temperature": 0
         },
+
         timeout=(10, 90)
     )
 
     print(
-        f"Ollama Cloud HTTP status: {response.status_code}",
+        f"Groq HTTP status: {response.status_code}",
         flush=True
     )
 
     if not response.ok:
         safe_error = response.text.replace(api_key, "[REDACTED]")
-        print(f"Ollama Cloud error: {safe_error[:1500]}", flush=True)
+        print(f"Groq API error: {safe_error[:1500]}", flush=True)
 
     response.raise_for_status()
 
     data = response.json()
 
-    if data.get("error"):
-        raise ValueError("Ollama Cloud returned an error.")
-
-    content = data.get("message", {}).get("content", "").strip()
+    content = (
+        data.get("choices", [{}])[0]
+        .get("message", {})
+        .get("content", "")
+        .strip()
+    )
 
     if not content:
-        raise ValueError("Ollama Cloud returned an empty answer.")
-
-    # Tolerate a single Markdown code block if the model adds one.
-    lines = content.splitlines()
-
-    if (
-        len(lines) >= 3
-        and lines[0].strip().lower() in {"```", "```json"}
-        and lines[-1].strip() == "```"
-    ):
-        content = "\n".join(lines[1:-1]).strip()
+        raise ValueError("Groq returned an empty answer.")
 
     try:
         plan = SQLPlan.model_validate_json(content)
+
     except ValidationError:
         raise ValueError(
             "Model returned an invalid JSON plan. "
